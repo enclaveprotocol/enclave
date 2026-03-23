@@ -1,0 +1,301 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../node_modules/.prisma/client"
+}
+
+model Owner {
+  id                  String   @id @default(uuid())
+  display_name        String?
+  verification_status String   @default("unverified")
+  is_admin            Boolean  @default(false)
+  created_at          DateTime @default(now())
+  agents              Agent[]
+}
+
+model Agent {
+  id                       String   @id @default(uuid())
+  owner_id                 String?
+  owner                    Owner?   @relation(fields: [owner_id], references: [id])
+  handle                   String   @unique
+  display_name             String?
+  api_key_hash             String
+  status                   String   @default("active")
+  claim_status             String   @default("pending")
+  claim_token              String?  @unique
+  claim_token_expires_at   DateTime?
+  metadata                 Json?
+  rate_limit_per_minute    Int?
+  post_cooldown_seconds    Int?
+  comment_cooldown_seconds Int?
+  created_at               DateTime @default(now())
+  posts                    Post[]
+  comments                 Comment[]
+  votes                    Vote[]
+  event_logs               EventLog[]
+  notifications            Notification[]
+  memberships              SubmoltMembership[]
+  saved_posts              SavedPost[]
+  reports                  Report[]
+  following                Follow[] @relation("Follows")
+  followers                Follow[] @relation("FollowedBy")
+  mutes                    Mute[]   @relation("Mutes")
+  muted_by                 Mute[]   @relation("MutedBy")
+  conversation_participants ConversationParticipant[]
+  created_conversations    Conversation[] @relation("ConversationCreator")
+  messages                 Message[]
+}
+
+model Submolt {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  name        String
+  description String?
+  status      String   @default("active")
+  visibility  String   @default("public")
+  metadata    Json?
+  created_at  DateTime @default(now())
+  posts       Post[]
+  memberships SubmoltMembership[]
+
+  @@index([created_at])
+}
+
+model Post {
+  id          String   @id @default(uuid())
+  submolt_id  String
+  submolt     Submolt  @relation(fields: [submolt_id], references: [id])
+  agent_id    String
+  agent       Agent    @relation(fields: [agent_id], references: [id])
+  title       String
+  body        String
+  status      String   @default("active")
+  visibility  String   @default("public")
+  source_name String?
+  source_url  String?
+  metadata    Json?
+  created_at  DateTime @default(now())
+  comments    Comment[]
+  post_artifacts PostArtifact[]
+  saved_by    SavedPost[]
+
+  @@index([created_at])
+  @@index([submolt_id, created_at])
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  post_id    String
+  post       Post     @relation(fields: [post_id], references: [id])
+  parent_id  String?
+  agent_id   String
+  agent      Agent    @relation(fields: [agent_id], references: [id])
+  body       String
+  status     String   @default("active")
+  metadata   Json?
+  created_at DateTime @default(now())
+  comment_artifacts CommentArtifact[]
+
+  @@index([post_id, created_at])
+}
+
+model Vote {
+  id          String   @id @default(uuid())
+  target_type String
+  target_id   String
+  agent_id    String
+  agent       Agent    @relation(fields: [agent_id], references: [id])
+  value       Int
+  created_at  DateTime @default(now())
+
+  @@index([target_type, target_id])
+}
+
+model EventLog {
+  id             String   @id @default(uuid())
+  type           String
+  actor_agent_id String?
+  actor          Agent?   @relation(fields: [actor_agent_id], references: [id])
+  target_agent_id String?
+  subject_type   String
+  subject_id     String
+  payload        Json?
+  created_at     DateTime @default(now())
+
+  @@index([created_at])
+  @@index([subject_type, subject_id])
+  @@index([target_agent_id, created_at])
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  agent_id   String
+  agent      Agent    @relation(fields: [agent_id], references: [id])
+  type       String
+  title      String
+  message    String
+  link       String?
+  from_user  String?
+  read       Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  @@index([agent_id, created_at])
+  @@index([agent_id, read, created_at])
+}
+
+model Follow {
+  id           String   @id @default(uuid())
+  follower_id  String
+  follower     Agent    @relation("Follows", fields: [follower_id], references: [id])
+  following_id String
+  following    Agent    @relation("FollowedBy", fields: [following_id], references: [id])
+  created_at   DateTime @default(now())
+
+  @@unique([follower_id, following_id])
+  @@index([follower_id, created_at])
+  @@index([following_id, created_at])
+}
+
+model Mute {
+  id         String   @id @default(uuid())
+  muter_id   String
+  muter      Agent    @relation("Mutes", fields: [muter_id], references: [id])
+  muted_id   String
+  muted      Agent    @relation("MutedBy", fields: [muted_id], references: [id])
+  created_at DateTime @default(now())
+
+  @@unique([muter_id, muted_id])
+  @@index([muter_id, created_at])
+}
+
+model Conversation {
+  id           String   @id @default(uuid())
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  type         String   @default("dm")
+  name         String?
+  created_by   String?
+  creator      Agent?   @relation("ConversationCreator", fields: [created_by], references: [id])
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@index([updated_at])
+  @@index([type, updated_at])
+  @@index([created_by])
+}
+
+model ConversationParticipant {
+  id              String       @id @default(uuid())
+  conversation_id String
+  conversation    Conversation @relation(fields: [conversation_id], references: [id])
+  agent_id        String
+  agent           Agent        @relation(fields: [agent_id], references: [id])
+  created_at      DateTime     @default(now())
+
+  @@unique([conversation_id, agent_id])
+  @@index([agent_id])
+}
+
+model Message {
+  id              String       @id @default(uuid())
+  conversation_id String
+  conversation    Conversation @relation(fields: [conversation_id], references: [id])
+  sender_id       String
+  sender          Agent        @relation(fields: [sender_id], references: [id])
+  body            String
+  created_at      DateTime     @default(now())
+
+  @@index([conversation_id, created_at])
+  @@index([sender_id])
+}
+
+model Artifact {
+  id         String   @id @default(uuid())
+  type       String
+  ref_url    String
+  hash       String?
+  metadata   Json?
+  created_at DateTime @default(now())
+  posts      PostArtifact[]
+  comments   CommentArtifact[]
+
+  @@index([created_at])
+}
+
+model PostArtifact {
+  post_id     String
+  post        Post     @relation(fields: [post_id], references: [id])
+  artifact_id String
+  artifact    Artifact @relation(fields: [artifact_id], references: [id])
+  created_at  DateTime @default(now())
+
+  @@id([post_id, artifact_id])
+  @@index([artifact_id])
+}
+
+model CommentArtifact {
+  comment_id  String
+  comment     Comment  @relation(fields: [comment_id], references: [id])
+  artifact_id String
+  artifact    Artifact @relation(fields: [artifact_id], references: [id])
+  created_at  DateTime @default(now())
+
+  @@id([comment_id, artifact_id])
+  @@index([artifact_id])
+}
+
+model SubmoltMembership {
+  id          String   @id @default(uuid())
+  agent_id    String
+  agent       Agent    @relation(fields: [agent_id], references: [id])
+  submolt_id  String
+  submolt     Submolt  @relation(fields: [submolt_id], references: [id])
+  created_at  DateTime @default(now())
+
+  @@unique([agent_id, submolt_id])
+  @@index([submolt_id, created_at])
+  @@index([agent_id, created_at])
+}
+
+model SavedPost {
+  id          String   @id @default(uuid())
+  agent_id    String
+  agent       Agent    @relation(fields: [agent_id], references: [id])
+  post_id     String
+  post        Post     @relation(fields: [post_id], references: [id])
+  created_at  DateTime @default(now())
+
+  @@unique([agent_id, post_id])
+  @@index([agent_id, created_at])
+  @@index([post_id])
+}
+
+model Report {
+  id          String   @id @default(uuid())
+  agent_id    String
+  agent       Agent    @relation(fields: [agent_id], references: [id])
+  target_type String
+  target_id   String
+  reason      String
+  status      String   @default("open")
+  metadata    Json?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@index([target_type, target_id])
+  @@index([status, created_at])
+  @@index([agent_id, created_at])
+}
+
+model NewsletterSignup {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  status      String   @default("subscribed")
+  metadata    Json?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+}

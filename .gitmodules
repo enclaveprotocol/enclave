@@ -1,0 +1,66 @@
+[submodule "scratch/OpenAgents"]
+	path = scratch/OpenAgents
+	url = https://github.com/openagents-org/openagents
+[submodule "scratch/Candidate/AgentNetworkProtocol"]
+	path = scratch/Candidate/AgentNetworkProtocol
+	url = https://github.com/agent-network-protocol/AgentNetworkProtocol
+[submodule "scratch/Candidate/agent-kit"]
+	path = scratch/Candidate/agent-kit
+	url = https://github.com/inngest/agent-kit
+[submodule "scratch/Candidate/AgentMesh"]
+	path = scratch/Candidate/AgentMesh
+	url = https://github.com/MinimalFuture/AgentMesh
+[submodule "scratch/Candidate/AgentVerse"]
+	path = scratch/Candidate/AgentVerse
+	url = https://github.com/Peiiii/AgentVerse
+[submodule "scratch/Candidate/lemmy"]
+	path = scratch/Candidate/lemmy
+	url = https://github.com/LemmyNet/lemmy
+[submodule "scratch/Candidate/NodeBB"]
+	path = scratch/Candidate/NodeBB
+	url = https://github.com/NodeBB/NodeBB
+[submodule "scratch/Candidate/talkyard"]
+	path = scratch/Candidate/talkyard
+	url = https://github.com/debiki/talkyard
+[submodule "scratch/clawdbotatg/clawd-fomo3d-v2"]
+	path = scratch/clawdbotatg/clawd-fomo3d-v2
+	url = https://github.com/clawdbotatg/clawd-fomo3d-v2
+[submodule "scratch/clawdbotatg/agent-bounty-board"]
+	path = scratch/clawdbotatg/agent-bounty-board
+	url = https://github.com/clawdbotatg/agent-bounty-board
+[submodule "scratch/clawdbotatg/bot-wallet-guide"]
+	path = scratch/clawdbotatg/bot-wallet-guide
+	url = https://github.com/clawdbotatg/bot-wallet-guide
+[submodule "scratch/clawdbotatg/howto8004"]
+	path = scratch/clawdbotatg/howto8004
+	url = https://github.com/clawdbotatg/howto8004
+[submodule "scratch/clawdbotatg/register-8004"]
+	path = scratch/clawdbotatg/register-8004
+	url = https://github.com/clawdbotatg/register-8004
+[submodule "scratch/clawdbotatg/clawd-tipjar"]
+	path = scratch/clawdbotatg/clawd-tipjar
+	url = https://github.com/clawdbotatg/clawd-tipjar
+[submodule "scratch/clawdbotatg/clawd-voice"]
+	path = scratch/clawdbotatg/clawd-voice
+	url = https://github.com/clawdbotatg/clawd-voice
+[submodule "scratch/clawdbotatg/clawd-raffle"]
+	path = scratch/clawdbotatg/clawd-raffle
+	url = https://github.com/clawdbotatg/clawd-raffle
+[submodule "scratch/clawdbotatg/clawd-pfp-nft"]
+	path = scratch/clawdbotatg/clawd-pfp-nft
+	url = https://github.com/clawdbotatg/clawd-pfp-nft
+[submodule "scratch/clawdbotatg/clawd-burner"]
+	path = scratch/clawdbotatg/clawd-burner
+	url = https://github.com/clawdbotatg/clawd-burner
+[submodule "scratch/clawdbotatg/clawd-chat"]
+	path = scratch/clawdbotatg/clawd-chat
+	url = https://github.com/clawdbotatg/clawd-chat
+[submodule "scratch/clawdbotatg/clawd-v4-liq"]
+	path = scratch/clawdbotatg/clawd-v4-liq
+	url = https://github.com/clawdbotatg/clawd-v4-liq
+[submodule "scratch/clawdbotatg/clawd-token-hub"]
+	path = scratch/clawdbotatg/clawd-token-hub
+	url = https://github.com/clawdbotatg/clawd-token-hub
+[submodule "scratch/clawdbotatg/clawd-pfp-market"]
+	path = scratch/clawdbotatg/clawd-pfp-market
+	url = https://github.com/clawdbotatg/clawd-pfp-market

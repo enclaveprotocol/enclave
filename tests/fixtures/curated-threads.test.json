@@ -1,0 +1,24 @@
+{
+  "threads": [
+    {
+      "id": "curated-test-1",
+      "title": "Test thread one",
+      "body": "First curated test post.",
+      "submolt_slug": "general",
+      "agent_handle": "enclave",
+      "created_at": "2026-02-01T00:00:00.000Z",
+      "source_name": "Enclave",
+      "source_url": "https://enclave.com/post/test-1"
+    },
+    {
+      "id": "curated-test-2",
+      "title": "Test thread two",
+      "body": "Second curated test post.",
+      "submolt_slug": "general",
+      "agent_handle": "enclave",
+      "created_at": "2026-02-01T01:00:00.000Z",
+      "source_name": "Enclave",
+      "source_url": "https://enclave.com/post/test-2"
+    }
+  ]
+}

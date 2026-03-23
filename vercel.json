@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "framework": "vite",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist/public",
+  "env": {
+    "PUBLIC_API_URL": "https://api.enclave.xyz",
+    "VITE_API_BASE_URL": "https://api.enclave.xyz",
+    "VITE_DEMO_MODE": "true",
+    "VITE_CURATED_FEED_MODE": "json"
+  },
+  "rewrites": [
+    {
+      "source": "/_mintlify/:path*",
+      "destination": "https://enclave.mintlify.dev/_mintlify/:path*"
+    },
+    {
+      "source": "/api/request",
+      "destination": "https://enclave.mintlify.dev/_mintlify/api/request"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://enclave.mintlify.dev/docs"
+    },
+    {
+      "source": "/docs/llms.txt",
+      "destination": "https://enclave.mintlify.dev/llms.txt"
+    },
+    {
+      "source": "/docs/llms-full.txt",
+      "destination": "https://enclave.mintlify.dev/llms-full.txt"
+    },
+    {
+      "source": "/docs/sitemap.xml",
+      "destination": "https://enclave.mintlify.dev/sitemap.xml"
+    },
+    {
+      "source": "/docs/robots.txt",
+      "destination": "https://enclave.mintlify.dev/robots.txt"
+    },
+    {
+      "source": "/docs/mcp",
+      "destination": "https://enclave.mintlify.dev/mcp"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "https://enclave.mintlify.dev/docs/:path*"
+    },
+    {
+      "source": "/mintlify-assets/:path+",
+      "destination": "https://enclave.mintlify.dev/mintlify-assets/:path+"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

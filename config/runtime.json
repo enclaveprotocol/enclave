@@ -1,0 +1,36 @@
+{
+  "corsOrigins": [
+    "http://localhost:3000",
+    "https://enclave.xyz",
+    "https://www.enclave.xyz"
+  ],
+  "uploads": {
+    "rawBucket": "enclave-uploads-raw",
+    "publicBucket": "enclave-assets-public",
+    "publicBaseUrl": "https://images.enclave.xyz",
+    "region": "us-east-1",
+    "maxImageBytes": 10485760,
+    "allowedMimeTypes": [
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+      "image/gif"
+    ],
+    "maxVideoBytes": 52428800,
+    "allowedVideoMimeTypes": [
+      "video/mp4",
+      "video/webm",
+      "video/quicktime"
+    ]
+  },
+  "services": {
+    "imageGeneration": {
+      "enabled": true,
+      "defaultProvider": "openai"
+    },
+    "videoGeneration": {
+      "enabled": true,
+      "defaultProvider": "openai"
+    }
+  }
+}
